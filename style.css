@@ -1,0 +1,161 @@
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.5s, color 0.5s;
+  background-size: cover;
+  background-position: center;
+}
+
+body.day {
+  background-image: url("https://media.gettyimages.com/id/962500712/video/4k-tl-cloudy-sky-with-sun-rays.jpg?s=640x640&k=20&c=XQrz-Y4FIzovVlayePLhPZpHoM8-iLN7gZ_uSdnoe-8=");
+  color: #000;
+}
+
+body.night {
+  background-image: url("https://static.vecteezy.com/system/resources/thumbnails/046/940/049/small/an-abstract-texture-background-that-resembles-the-chaotic-beauty-of-a-stormy-sky-with-a-palette-of-dark-greys-and-blues-and-a-dramatic-atmospheric-quality-photo.jpg");
+  color: #fff;
+}
+
+.container {
+  width: 100%;
+  max-width: 900px;
+  padding: 20px;
+  background: rgb(194, 207, 207);
+  backdrop-filter: blur(10px);
+  border-radius: 14px;
+  text-align: center;
+}
+
+#modeBtn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: none;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s, transform 0.2s;
+}
+
+#modeBtn:hover {
+  background: #334155;
+  transform: scale(1.05);
+}
+
+.search-box {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 6px;
+  border: 2px solid transparent;
+}
+
+.search-box input.error {
+  border-color: red;
+}
+
+.search-box button {
+  padding: 10px 18px;
+  border-radius: 6px;
+  border: none;
+  background: #38bdf8;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.search-box button:hover {
+  background: #0ea5e9;
+  transform: scale(1.05);
+}
+
+.loading {
+  display: none;
+}
+
+.error {
+  color: red;
+  font-weight: bold;
+}
+
+.weather-card {
+  background: rgba(255,255,255,0.85);
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 15px;
+  display: none;
+}
+
+body.night .weather-card {
+  background: rgba(30,41,59,0.9);
+  color: #fff;
+}
+
+.weather-item {
+  display: flex;
+  justify-content: space-between;
+  margin: 6px 0;
+}
+
+.forecast {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.forecast-card {
+  background: rgba(255,255,255,0.8);
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+  transition: transform 0.25s;
+}
+
+.forecast-card:hover {
+  transform: translateY(-4px) scale(1.05);
+}
+
+body.night .forecast-card {
+  background: rgba(30,41,59,0.9);
+  color: #fff;
+}
+
+.fc-day {
+  font-weight: bold;
+}
+
+.fc-date {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.fc-temp {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+@media (max-width: 768px) {
+  .forecast {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .forecast {
+    grid-template-columns: 1fr;
+  }
+}
